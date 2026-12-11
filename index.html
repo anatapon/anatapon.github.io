@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Portfolio | Full-stack Developer (Angular / Java)</title>
+<meta name="claude:search" content="Portfolio สมัครงานของ Full-stack developer สาย Angular และ Java แบ่งเป็นแท็บ เกี่ยวกับฉัน ผลงาน Resume และติดต่อ ผลงานมีโมดูลตัวอย่างที่อธิบายเป็นภาษาคนพร้อมโค้ดแต่ละชั้นของระบบ คล้ายเว็บ developer portfolio">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Thai:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="bar"><div class="wrap">
+  <strong>[ชื่อ นามสกุล]</strong>
+  <nav aria-label="เมนูหลัก">
+    <a href="#about">เกี่ยวกับฉัน</a><a href="#projects">ผลงาน</a><a href="#resume">Resume</a><a href="#contact">ติดต่อ</a>
+  </nav>
+</div></div>
+
+<main class="wrap">
+  <section class="view" id="about">
+    <h1>Full-stack developer สาย Angular และ Java</h1>
+    <p class="lead">ผมสร้างระบบตั้งแต่หน้าจอที่ผู้ใช้กรอกข้อมูล ไปจนถึงฐานข้อมูลและใบรายงานที่พิมพ์ออกมา ผมเน้นเขียนโค้ดให้อ่านง่าย ตรงกับรูปแบบเดิมของทีม และเก็บข้อมูลเท่าที่จำเป็น</p>
+    <a class="btn" href="#projects">ดูผลงาน</a><a class="btn alt" href="#resume">ดู Resume</a>
+    <div class="facts">
+      <div><h3>ทำอะไรได้</h3><p>หน้าจอเว็บ, ระบบหลังบ้าน, ฐานข้อมูล และรายงาน ครบในคนเดียว</p></div>
+      <div><h3>เครื่องมือหลัก</h3><p>Angular, TypeScript, Java, MySQL, JasperReports</p></div>
+      <div><h3>ประสบการณ์</h3><p>[เช่น X ปี พัฒนาระบบงานโรงพยาบาล]</p></div>
+    </div>
+  </section>
+
+  <section class="view" id="projects">
+    <h2>ผลงาน</h2>
+    <p class="lead">ตัวอย่างหนึ่งโมดูล: แบบประเมินความเสี่ยงพลัดตกหกล้มของผู้ป่วย ข้อมูลและโค้ดด้านล่างเป็นตัวอย่างสมมติ ไม่ใช่ข้อมูลจริงของหน่วยงานใด</p>
+    <div class="rows">
+      <div><h3>โจทย์</h3><p>[เช่น เปลี่ยนแบบฟอร์มกระดาษของหอผู้ป่วยให้เป็นหน้าบันทึกในระบบ]</p></div>
+      <div><h3>บทบาทของผม</h3><p>[เช่น ออกแบบตาราง เขียน API ทำหน้าจอ Angular และใบรายงาน]</p></div>
+      <div><h3>ผลลัพธ์</h3><p>[ใส่ตัวเลขจริงถ้ามี เช่น ลดเวลากรอกจาก X เหลือ Y นาที]</p></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h3>ดูว่าข้อมูลหนึ่งช่องเดินทางผ่านระบบอย่างไร</h3>
+        <p>ช่อง “คะแนนรวม” (<span class="field">totalScore</span>) ผ่าน 5 ขั้นตอน กดแต่ละแท็บตามลำดับ</p>
+      </div>
+      <div class="tabs" role="tablist" aria-label="ขั้นตอนของระบบ">
+        <button role="tab" id="t0" aria-selected="true" aria-controls="p0">1 ที่เก็บข้อมูล</button>
+        <button role="tab" id="t1" aria-selected="false" aria-controls="p1" tabindex="-1">2 ตัวแทนข้อมูล</button>
+        <button role="tab" id="t2" aria-selected="false" aria-controls="p2" tabindex="-1">3 ชนิดข้อมูลหน้าเว็บ</button>
+        <button role="tab" id="t3" aria-selected="false" aria-controls="p3" tabindex="-1">4 หน้าจอ</button>
+        <button role="tab" id="t4" aria-selected="false" aria-controls="p4" tabindex="-1">5 รายงาน</button>
+      </div>
+
+      <div class="panel on" id="p0" role="tabpanel" aria-labelledby="t0">
+        <p class="plain"><b>ฐานข้อมูล:</b> ที่เก็บข้อมูลถาวร ผมออกแบบตารางให้ช่องแต่ละแบบใช้ชนิดข้อมูลที่ตรงความหมาย เช่น ช่องติ๊กเก็บเป็นจริง/เท็จ ตัวเลือกเก็บเป็นรหัสพร้อมคำอธิบาย</p>
+<pre><code>CREATE TABLE fall_risk_form (
+  fall_risk_form_id INT NOT NULL AUTO_INCREMENT,
+  an VARCHAR(20),
+  history_fall TINYINT(1),
+  mobility INT COMMENT '1=เดินเอง, 2=ใช้อุปกรณ์',
+  <span class="hl">total_score INT</span>,
+  PRIMARY KEY (fall_risk_form_id)
+) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4;</code></pre>
+      </div>
+      <div class="panel" id="p1" role="tabpanel" aria-labelledby="t1" hidden>
+        <p class="plain"><b>Entity (Java):</b> คลาสที่เป็นตัวแทนของตารางฝั่งโปรแกรม ผมตรวจให้ชื่อและชนิดตรงกับตารางทุกคอลัมน์ เพื่อกันข้อมูลคลาดเคลื่อน</p>
+<pre><code>@NoArgsConstructor @Data @Entity
+public class FallRiskForm {
+  @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
+  private Integer fallRiskFormId;
+  private Boolean historyFall;
+  private Integer mobility;
+  /** คะแนนรวม **/
+  private Integer <span class="hl">totalScore</span>;
+}</code></pre>
+      </div>
+      <div class="panel" id="p2" role="tabpanel" aria-labelledby="t2" hidden>
+        <p class="plain"><b>Interface (TypeScript):</b> บอกหน้าเว็บว่าข้อมูลหน้าตาแบบไหน ช่วยจับข้อผิดพลาดตั้งแต่ตอนเขียนโค้ด และคอมเมนต์ไว้ว่าผูกกับคอลัมน์ใด</p>
+<pre><code>export interface FallRiskForm {
+  /** column: history_fall */
+  historyFall: boolean;
+  /** column: total_score */
+  <span class="hl">totalScore</span>: number;
+}</code></pre>
+      </div>
+      <div class="panel" id="p3" role="tabpanel" aria-labelledby="t3" hidden>
+        <p class="plain"><b>หน้าจอ (Angular):</b> ส่วนที่ผู้ใช้เห็น คะแนนรวมคำนวณอัตโนมัติจากฟังก์ชันเดียว และคำนวณซ้ำก่อนบันทึกทุกครั้ง ผู้ใช้จึงแก้เลขเองไม่ได้</p>
+<pre><code>calcTotal(): void {
+  this.res.<span class="hl">totalScore</span> =
+    (this.res.historyFall ? 2 : 0) + (this.res.mobility === 2 ? 3 : 0);
+}
+
+&lt;input type="text" class="form-control"
+       [(ngModel)]="res.<span class="hl">totalScore</span>" readonly&gt;</code></pre>
+      </div>
+      <div class="panel" id="p4" role="tabpanel" aria-labelledby="t4" hidden>
+        <p class="plain"><b>รายงาน (JasperReports):</b> ใบพิมพ์ขนาด A4 ที่ดึงข้อมูลชุดเดียวกัน ผมจัดการค่าว่างไม่ให้ใบรายงานแสดงผิด</p>
+<pre><code>&lt;field name="<span class="hl">totalScore</span>" class="java.lang.Integer"/&gt;
+&lt;textField isBlankWhenNull="true"&gt;
+  &lt;textFieldExpression&gt;
+    &lt;![CDATA[$F{<span class="hl">totalScore</span>}]]&gt;
+  &lt;/textFieldExpression&gt;
+&lt;/textField&gt;</code></pre>
+      </div>
+    </div>
+  </section>
+
+  <section class="view" id="resume">
+    <h2>Resume</h2>
+    <a class="btn" href="#">ดาวน์โหลด PDF</a>
+    <div class="rows" style="margin-top:1.5rem">
+      <div><h3>ประสบการณ์</h3><div><p><b>[ตำแหน่ง] · [บริษัท/หน่วยงาน]</b></p><p class="muted">[ปีเริ่ม – ปีสิ้นสุด]</p><p>[สิ่งที่ทำและผลลัพธ์ 2-3 ข้อ]</p></div></div>
+      <div><h3>การศึกษา</h3><div><p><b>[วุฒิ] · [สถาบัน]</b></p><p class="muted">[ปีที่จบ]</p></div></div>
+      <div><h3>ทักษะ</h3><div class="skills">
+        <div><b>Frontend</b><p>Angular, TypeScript, Angular Material, Bootstrap</p></div>
+        <div><b>Backend</b><p>Java, JPA, REST API</p></div>
+        <div><b>ข้อมูลและรายงาน</b><p>MySQL, JasperReports</p></div>
+      </div></div>
+    </div>
+  </section>
+
+  <section class="view" id="contact">
+    <h2>ติดต่อ</h2>
+    <p class="lead">สนใจร่วมงานหรืออยากดูผลงานเพิ่มเติม ติดต่อได้ที่</p>
+    <a class="btn" href="mailto:you@example.com">ส่งอีเมล</a><a class="btn alt" href="https://github.com/anatapon">GitHub</a><a class="btn alt" href="#">LinkedIn</a>
+  </section>
+</main>
+<footer class="wrap">© [ปี] [ชื่อ นามสกุล]</footer>
+
+<script>
+(function(){
+  var views=['about','projects','resume','contact'];
+  function route(){
+    var h=(location.hash||'#about').slice(1); if(views.indexOf(h)<0)h='about';
+    views.forEach(function(v){document.getElementById(v).classList.toggle('on',v===h)});
+    [].forEach.call(document.querySelectorAll('nav a'),function(a){
+      if(a.getAttribute('href')==='#'+h)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
+    });
+    window.scrollTo(0,0);
+  }
+  window.addEventListener('hashchange',route); route();
+
+  var tabs=[].slice.call(document.querySelectorAll('[role="tab"]'));
+  function show(i){
+    tabs.forEach(function(t,j){
+      var on=i===j,p=document.getElementById(t.getAttribute('aria-controls'));
+      t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;p.classList.toggle('on',on);p.hidden=!on;
+    });
+  }
+  tabs.forEach(function(t,i){
+    t.addEventListener('click',function(){show(i)});
+    t.addEventListener('keydown',function(e){
+      var n=null;
+      if(e.key==='ArrowRight')n=(i+1)%tabs.length;
+      if(e.key==='ArrowLeft')n=(i+tabs.length-1)%tabs.length;
+      if(n!==null){show(n);tabs[n].focus();e.preventDefault()}
+    });
+  });
+})();
+</script>
+</body>
+</html>
