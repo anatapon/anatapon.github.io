@@ -42,7 +42,7 @@
           <h3>Experience</h3>
           <div>
             <p><b>Full Stack Developer</b> · Neo Network Co., Ltd.</p>
-            <p class="muted">ก.ย. 2566 – พ.ย. 2569</p>
+            <p class="muted">Sep 2023 – Nov 2026</p>
             <p>
               - Developed and maintained full-stack web applications, covering design, development, and testing<br>
               - Built responsive user interfaces with Angular and TypeScript<br>
@@ -52,7 +52,7 @@
             </p>
             <br>
             <p><b>Software Tester</b> · VASUP Co., Ltd.</p>
-            <p class="muted">พ.ค. 2565 – ส.ค. 2565</p>
+            <p class="muted">May 2022 – Aug 2022</p>
             <p>
               - Analyzed requirements and designed test cases covering both normal and edge cases<br>
               - Performed manual testing, logged results, reported defects to developers, and re-tested to verify
@@ -341,22 +341,6 @@
       var start = (location.hash || '#about').slice(1);
       setCurrent(views.indexOf(start) < 0 ? 'about' : start);
 
-      var tabs = [].slice.call(document.querySelectorAll('[role="tab"]'));
-      function show(i) {
-        tabs.forEach(function (t, j) {
-          var on = i === j, p = document.getElementById(t.getAttribute('aria-controls'));
-          t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; p.classList.toggle('on', on); p.hidden = !on;
-        });
-      }
-      tabs.forEach(function (t, i) {
-        t.addEventListener('click', function () { show(i) });
-        t.addEventListener('keydown', function (e) {
-          var n = null;
-          if (e.key === 'ArrowRight') n = (i + 1) % tabs.length;
-          if (e.key === 'ArrowLeft') n = (i + tabs.length - 1) % tabs.length;
-          if (n !== null) { show(n); tabs[n].focus(); e.preventDefault() }
-        });
-      });
     })();
   </script>
 </body>
